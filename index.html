@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tusshar Raj Kashyap, software engineer</title>
+  <meta name="description" content="Tusshar Raj Kashyap writes systems, networking and cryptography code in C++, Java and Python. M.Tech Cyber Security student at IIT Delhi.">
+  <meta name="theme-color" content="#0a4535">
+  <meta property="og:title" content="Tusshar Raj Kashyap, software engineer">
+  <meta property="og:description" content="Systems, networking and cryptography projects you can run in the page.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tusshar-raj-kashyap.onrender.com/">
+  <meta property="og:image" content="https://tusshar-raj-kashyap.onrender.com/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tusshar Raj Kashyap, software engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://tusshar-raj-kashyap.onrender.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main content</a>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#travel">Travel</a>
+      <a href="https://github.com/Tusshar08">GitHub</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-text wrap">
+      <h1 translate="no">Tusshar Raj Kashyap</h1>
+      <div class="hero-side">
+        <p>Software engineer, now studying cyber security at IIT Delhi. I write systems, networking and cryptography code in C++, Java and Python.</p>
+        <p class="actions">
+          <a class="button" href="#projects">See the projects</a>
+          <a class="button quiet" href="mailto:tussharrajkashyap@gmail.com">Email me</a>
+        </p>
+      </div>
+    </div>
+    <p class="try wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.8L10 19z"/></svg>Click any dot to flip that bit and watch the change spread.</p>
+    <div class="state">
+      <canvas id="bits" role="img" aria-label="The 320 bits of the Ascon cipher state. Gold bits differ after a single input bit is flipped."></canvas>
+    </div>
+    <div class="hero-foot wrap">
+      <p>This is the 320-bit state of <a href="https://github.com/Tusshar08/Ascon-AEAD-Diffie-Hellman">Ascon-AEAD128</a>, a cipher I implemented from scratch in Java. Flip one bit, and gold marks every bit that changes.</p>
+      <p class="readout"><span id="round">Round 0 of 12</span><span id="changed">1 of 320 bits changed</span></p>
+      <button class="button quiet" id="flip" type="button">Flip a random bit</button>
+    </div>
+    <a class="cue" href="#experience">Scroll down for my experience and projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></a>
+  </header>
+
+  <main id="main">
+    <section class="past wrap" id="experience" aria-labelledby="past-title">
+      <h2 id="past-title">Experience</h2>
+      <ol>
+        <li>
+          <div><h3>Associate Analyst</h3><p>Ipsos Research Pvt Ltd, Bengaluru</p><p class="when">March to July 2025</p></div>
+          <div><ul>
+            <li>Created automated ETL pipelines in SQL and Python to harmonize hundreds of products across million-row, 100+ column datasets from 10–20 sources, aggregating daily data up to yearly levels.</li>
+            <li>Delivered validated Marketing Mix Modelling (MMM) inputs for global FMCG, electronics and energy clients, integrating weather, employment and fuel price data and resolving anomalies.</li>
+          </ul></div>
+        </li>
+        <li>
+          <div><h3>Software Engineer</h3><p>LivNSense GreenOps Pvt Ltd, Bengaluru</p><p class="when">July 2024 to February 2025</p></div>
+          <div><ul>
+            <li>Shipped 4–6+ monthly builds of a multithreaded C++ safety system running YOLOv8 on Intel OpenVINO, configurable for up to 100 cameras.</li>
+            <li>Developed custom ROI rules and state-machine analyzers for PPE violations and unattended objects, tailored to automotive, traffic, mining, construction and warehouse clients.</li>
+            <li>Implemented ring-buffer video capture with background writing for post-incident evidence and containerized the application with Docker.</li>
+          </ul></div>
+        </li>
+        <li>
+          <div><h3>Summer Intern, Brain Tumor Segmentation</h3><p>S.N. Bose Summer Internship Programme, NIT Silchar</p><p class="when">June to August 2023</p></div>
+          <div><ul>
+            <li>Designed a hybrid U-Net with Inception encoder blocks and residual decoder connections to segment brain tumors in MRI scans of 369 glioma patients (BraTS 2020).</li>
+            <li>Improved Dice score from 0.71 to 0.81 and mean IoU from 0.73 to 0.89 over a baseline 2D U-Net, training for 150 epochs on a Tesla T4 GPU.</li>
+          </ul>
+          <p><a href="#tumor">Try the segmentation demo</a></p></div>
+        </li>
+      </ol>
+      <h2 class="second" id="education">Education</h2>
+      <ol>
+        <li><div><h3>IIT Delhi</h3><p class="when">2026 to 2028</p></div><p>M.Tech, Cyber Security</p></li>
+        <li><div><h3>NIT Silchar</h3><p class="when">2020 to 2024</p></div><p>B.Tech, Computer Science and Engineering. CGPA 8.55 out of 10.</p></li>
+      </ol>
+    </section>
+
+    <section class="index wrap" id="projects" aria-labelledby="index-title">
+      <h2 id="index-title">Seven projects you can try</h2>
+      <p>Pick one and its demo opens below.</p>
+      <ul id="picker">
+        <li><a href="#road"><strong>RoadGuard AI</strong><span>Predict a road closure</span></a></li>
+        <li><a href="#balance"><strong>Load balancer</strong><span>Kill a server</span></a></li>
+        <li><a href="#predict"><strong>Branch predictor</strong><span>Count the mistakes</span></a></li>
+        <li><a href="#cache"><strong>Container cache</strong><span>Flood it with traffic</span></a></li>
+        <li><a href="#tree"><strong>Version control</strong><span>Add files to a tree</span></a></li>
+        <li><a href="#tumor"><strong>Brain tumor segmentation</strong><span>Paint the tumor</span></a></li>
+        <li><a href="#date"><strong>Date invite</strong><span>Open the note</span></a></li>
+      </ul>
+    </section>
+
+    <div id="demos">
+    <section class="tree" id="tree" aria-labelledby="tree-title">
+      <div class="tree-stage">
+        <div class="tree-text">
+          <h2 id="tree-title">Version control</h2>
+          <p class="lead">Adding a file rebuilds only the path down to it. Everything else is shared with the old version, not copied.</p>
+          <p class="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.8L10 19z"/></svg>Add files one at a time and watch what changes.</p>
+          <p class="actions"><button class="button" id="tree-add" type="button">Add the next file</button></p>
+          <div class="tree-log">
+            <p id="tree-step"></p>
+            <p class="command" id="tree-command"></p>
+            <p id="tree-count"></p>
+            <p id="tree-rotation"></p>
+          </div>
+          <p class="key"><span><i class="dot new"></i>Created by this change</span> <span><i class="dot"></i>Shared, not copied</span></p>
+          <p class="actions"><a class="button quiet" href="https://github.com/Tusshar08/Persistent-AVL-VCS">View the code</a></p>
+        </div>
+        <svg id="tree-svg" role="img" aria-label="An AVL tree of eleven source files that grows by one file at a time."></svg>
+      </div>
+    </section>
+
+    <section class="predict" id="predict" aria-labelledby="predict-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2 id="predict-title">Branch predictor</h2>
+            <p class="lead">My best design makes 14 times fewer wrong guesses than the best classic one.</p>
+          </div>
+          <div>
+            <p>Processors guess which way each branch in a program will go. I wrote these five predictors in C++, all within the same 64 Kbit of storage, on top of a provided simulator framework.</p>
+            <p class="actions"><a class="button quiet" href="https://github.com/Tusshar08/Branch-Predictor">View the code</a></p>
+          </div>
+        </div>
+        <p class="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.8L10 19z"/></svg>Compare the rows. Every dot is one wrong guess per 100,000 instructions.</p>
+        <dl class="fields">
+          <div><dt>1-bit</dt><dd><canvas data-dots="2382" aria-hidden="true"></canvas><span>2,382</span></dd></div>
+          <div><dt>2-bit</dt><dd><canvas data-dots="1194" aria-hidden="true"></canvas><span>1,194</span></dd></div>
+          <div><dt>gshare</dt><dd><canvas data-dots="97" aria-hidden="true"></canvas><span>97</span></dd></div>
+          <div><dt>Tournament</dt><dd><canvas data-dots="86" aria-hidden="true"></canvas><span>86</span></dd></div>
+          <div><dt>TAGE-SC-L style</dt><dd><canvas data-dots="6" aria-hidden="true"></canvas><span>6</span></dd></div>
+        </dl>
+        <p class="note">Averages over six real matrix-decomposition traces (lu_cb).</p>
+      </div>
+    </section>
+
+    <section class="balance" id="balance" aria-labelledby="balance-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2 id="balance-title">Load balancer</h2>
+            <p class="lead">Kill a server and the traffic moves to the others.</p>
+          </div>
+          <div>
+            <p>A multithreaded C++17 proxy on raw POSIX sockets. It sends each request to the backend with the fewest in flight, and health checks take dead ones out of rotation.</p>
+            <p class="actions"><a class="button quiet" href="https://github.com/Tusshar08/TCP-Load-Balancer">View the code</a></p>
+          </div>
+        </div>
+        <p class="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.8L10 19z"/></svg>Click any backend to kill it. Click it again to restart it.</p>
+        <div class="net" id="net">
+          <canvas id="net-canvas" aria-hidden="true"></canvas>
+          <div class="hub" id="hub">Load balancer</div>
+          <div class="backends" id="backends"></div>
+        </div>
+        <div class="net-foot">
+          <p id="net-log" role="status">All four backends are healthy. Click one to kill it.</p>
+          <p class="readout"><span id="served">0 served</span><span id="failed">0 failed</span></p>
+          <button class="button quiet" id="pause" type="button">Pause</button>
+        </div>
+        <p class="note">This is a slowed-down model of the <code>realtime</code> algorithm. In my fault-injection run of the real one, a killed backend was detected in 0.15 s and 2 of 10,000 requests failed.</p>
+      </div>
+    </section>
+
+    <section class="cache" id="cache" aria-labelledby="cache-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2 id="cache-title">Container cache</h2>
+            <p class="lead">A smarter policy keeps the connections that are still in use.</p>
+          </div>
+          <div>
+            <p>Containers talk faster when their connections stay in a small kernel cache (ONCache). When it fills up, the usual rule (LRU) throws out quiet connections that are still open. The value-aware policy scores each one by how often it’s used instead.</p>
+            <p class="actions"><a class="button quiet" href="https://github.com/Tusshar08/OnCache-Value-Aware-Eviction">View the code</a></p>
+          </div>
+        </div>
+        <p class="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.8L10 19z"/></svg>Drag the slider to flood both caches with short connections.</p>
+        <div class="cache-controls">
+          <label for="load">Short connections <output id="load-value" for="load"></output></label>
+          <input type="range" id="load" min="100" max="1500" step="100" value="600">
+          <button class="button quiet" id="cache-pause" type="button">Pause</button>
+        </div>
+        <div class="caches">
+          <figure>
+            <figcaption>LRU</figcaption>
+            <p><strong id="rate-lru"></strong> of open-connection traffic takes the fast path</p>
+            <canvas id="cache-lru" aria-hidden="true"></canvas>
+          </figure>
+          <figure>
+            <figcaption>Value-aware</figcaption>
+            <p><strong id="rate-value"></strong> of open-connection traffic takes the fast path</p>
+            <canvas id="cache-value" aria-hidden="true"></canvas>
+          </figure>
+        </div>
+        <p class="key"><span><i class="dot new"></i>Long-lived connection, still open</span> <span><i class="dot small"></i>Short connection</span></p>
+        <p class="note">Both caches have 120 slots and see the same packets, slowed down. In the full simulation, the tuned policy recovers 74–100% of what unlimited maps would gain.</p>
+      </div>
+    </section>
+
+    <section class="road" id="road" aria-labelledby="road-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2 id="road-title">RoadGuard AI</h2>
+            <p class="lead">Will this road close, and for how long?</p>
+          </div>
+          <div>
+            <p>Trained on traffic reports from Bengaluru, it predicts closures (ROC-AUC 0.889) and clearance times, then suggests a field plan.</p>
+            <p class="actions"><a class="button" href="https://roadguarda1.streamlit.app/">Open the live app</a> <a class="button quiet" href="https://github.com/Tusshar08/GridLock_Phase2">View the code</a></p>
+          </div>
+        </div>
+        <p class="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.8L10 19z"/></svg>Pick a problem, a road and a time. You can also click a road on the map.</p>
+        <div class="road-demo">
+          <div class="road-form">
+            <fieldset><legend>What happened?</legend><div class="chips" id="road-causes"></div></fieldset>
+            <label for="road-corridor">Which road?</label>
+            <select id="road-corridor"></select>
+            <label for="road-hour">What time? <output id="road-hour-value" for="road-hour"></output></label>
+            <input type="range" id="road-hour" min="0" max="7" step="1" value="6">
+            <div class="road-result" aria-live="polite">
+              <p><strong id="road-closure"></strong> chance the road closes</p>
+              <p>Likely cleared in <b id="road-band"></b></p>
+              <p>Overall risk: <b id="road-risk"></b></p>
+            </div>
+          </div>
+          <canvas id="road-map" role="img" aria-label="Map of past traffic reports in Bengaluru, with the chosen road highlighted."></canvas>
+        </div>
+        <p class="note">These are real outputs of my trained models, worked out in advance for a weekday report on each road. The dots are past reports from the dataset. The live app takes any report. If it’s asleep, press its wake button and give it a minute.</p>
+      </div>
+    </section>
+
+    <section class="tumor" id="tumor" aria-labelledby="tumor-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2 id="tumor-title">Brain tumor segmentation</h2>
+            <p class="lead">Do the model’s job: outline the tumor, pixel by pixel.</p>
+          </div>
+          <div>
+            <p>During my internship at NIT Silchar, I designed a hybrid U-Net with Inception encoder blocks and residual decoder connections. It raised the Dice score from 0.71 to 0.81 over a plain 2D U-Net on BraTS 2020 MRI scans.</p>
+          </div>
+        </div>
+        <p class="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.8L10 19z"/></svg>Paint over the bright patch, then show the answer.</p>
+        <div class="tumor-demo">
+          <canvas id="scan" width="480" height="480" tabindex="0" role="application" aria-label="Drawn brain scan. Drag to paint, or use the arrow keys to move and Space to paint."></canvas>
+          <div class="tumor-side">
+            <p class="score"><strong id="dice">0.00</strong> Dice score</p>
+            <p class="score"><strong id="iou">0.00</strong> Intersection over union</p>
+            <p id="scan-message" role="status">Both scores measure overlap with the true outline. 1.00 is a perfect match.</p>
+            <p class="actions">
+              <button class="button" id="scan-answer" type="button">Show the answer</button>
+              <button class="button quiet" id="scan-clear" type="button">Clear</button>
+              <button class="button quiet" id="scan-new" type="button">New scan</button>
+            </p>
+          </div>
+        </div>
+        <p class="note">The scan is drawn by code, not taken from a patient, and my trained model isn’t running here. The scoring is the same kind used to judge it.</p>
+      </div>
+    </section>
+
+    <section class="date" id="date" aria-labelledby="date-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2 id="date-title">Date invite</h2>
+            <p class="lead">A website that asks someone out with a folded note.</p>
+          </div>
+          <div>
+            <p>The real one saves the answers, emails them to me, and has a password-protected page for planning the date. It’s built with Node.js, Express and SQLite.</p>
+            <p class="actions"><a class="button" href="https://itsadate.onrender.com/">Open the live app</a> <a class="button quiet" href="https://github.com/Tusshar08/Date-Invite">View the code</a></p>
+          </div>
+        </div>
+        <p class="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.8L10 19z"/></svg>Turn the note over, peel the heart, then try to say no.</p>
+        <div class="note-demo" id="note" data-state="front">
+          <button class="paper face front" id="note-front" type="button"><b>To you</b><span>from Tusshar</span><small>open when no one’s looking</small></button>
+          <div class="paper face back"><button class="heart" id="note-heart" type="button" aria-label="Peel off the heart to open the note"><svg viewBox="0 0 64 58" aria-hidden="true"><path d="M32 54C10 39 3 28 3 18 3 9 10 3 18 3c6 0 11 3 14 9 3-6 8-9 14-9 8 0 15 6 15 15 0 10-7 21-29 36z"/></svg></button><small>peel the heart to open</small></div>
+          <div class="paper inside">
+            <p class="ask" id="note-ask" tabindex="-1">Will you go on a date with me?</p>
+            <div class="answers" id="note-answers">
+              <button type="button" id="note-yes"><i></i>Yes</button>
+              <button type="button" id="note-no"><i></i><span>No</span></button>
+            </div>
+            <p class="reply" id="note-reply" role="status"></p>
+            <button class="again" id="note-again" type="button">Fold it up again</button>
+          </div>
+        </div>
+        <p class="note">Nothing you click here is saved or sent. The live app is the real thing, so answers there do reach me.</p>
+      </div>
+    </section>
+
+    <nav class="pager wrap" id="pager" aria-label="Projects" hidden>
+      <a class="button quiet" id="pager-back"></a>
+      <a class="button quiet" href="#projects">All projects</a>
+      <a class="button" id="pager-next"></a>
+    </nav>
+    </div>
+
+    <section class="more wrap" id="more" aria-labelledby="more-title">
+      <h2 id="more-title">More on GitHub</h2>
+      <ul>
+        <li>
+          <h3><a href="https://github.com/Tusshar08/Ascon-AEAD-Diffie-Hellman">Ascon-AEAD128 cipher</a></h3>
+          <p>The cipher running at the <a href="#top">top of this page</a>, written from scratch, with Diffie-Hellman key exchange.</p>
+          <p class="stack">Java</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/Tusshar08/Inter-AS-Routing-Simulator">Inter-AS routing simulator</a></h3>
+          <p>Experiments on how networks peer, apply routing policy, fail and recover.</p>
+          <p class="stack">C++, ns-3</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/Tusshar08/Affine_Hill_Cipher">Affine Hill cipher attack</a></h3>
+          <p>Recovers the secret key of an affine Hill cipher from known plaintext.</p>
+          <p class="stack">Java</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/Tusshar08/AI-Assistant">AI assistant</a></h3>
+          <p>A web chat interface for the Google Gemini API.</p>
+          <p class="stack">Python, FastAPI</p>
+        </li>
+      </ul>
+    </section>
+
+
+    <section class="travel" id="travel" aria-labelledby="travel-title">
+      <div class="wrap travel-head">
+        <div>
+          <h2 id="travel-title">When I’m not coding</h2>
+          <p class="lead">I love travelling. Swipe through, or use the arrows.</p>
+        </div>
+        <p class="actions">
+          <button class="button quiet round" id="posts-back" type="button" aria-label="Earlier posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></button>
+          <button class="button quiet round" id="posts-next" type="button" aria-label="More posts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+        </p>
+      </div>
+      <ul class="posts" id="posts" tabindex="0" aria-label="Travel posts">
+        <li class="post">
+          <p class="post-top"><img src="travel/profile.webp" width="160" height="160" loading="lazy" alt=""><span><strong>tooosaaar</strong>Dalai Hills, Mussoorie</span></p>
+          <div class="media"><img src="travel/dalai-hills.webp" width="880" height="1100" loading="lazy" decoding="async" alt="Tusshar in a dark jacket under strings of bright prayer flags"></div>
+          <p class="post-text"><strong>tooosaaar</strong> More colours than my editor.</p>
+          <p class="when">December 2026</p>
+        </li>
+        <li class="post">
+          <p class="post-top"><img src="travel/profile.webp" width="160" height="160" loading="lazy" alt=""><span><strong>tooosaaar</strong>Arambol Beach, Goa</span></p>
+          <div class="media"><img src="travel/arambol.webp" width="880" height="1100" loading="lazy" decoding="async" alt="Tusshar standing on dark rocks, looking out over the sea"></div>
+          <p class="post-text"><strong>tooosaaar</strong> Standing by for the next wave.</p>
+          <p class="when">March 2026</p>
+        </li>
+        <li class="post">
+          <p class="post-top"><img src="travel/profile.webp" width="160" height="160" loading="lazy" alt=""><span><strong>tooosaaar</strong>Landour</span></p>
+          <div class="media"><video src="travel/landour.mp4" poster="travel/landour.webp" width="720" height="900" muted loop playsinline preload="none" aria-label="Riding up a hill road with the sun low behind pine trees"></video><button type="button">Play</button></div>
+          <p class="post-text"><strong>tooosaaar</strong> Chasing the last of the light.</p>
+          <p class="when">December 2026</p>
+        </li>
+        <li class="post">
+          <p class="post-top"><img src="travel/profile.webp" width="160" height="160" loading="lazy" alt=""><span><strong>tooosaaar</strong>Qutub Minar, Delhi</span></p>
+          <div class="media"><img src="travel/qutub-minar.webp" width="880" height="1100" loading="lazy" decoding="async" alt="Qutub Minar lit up in gold against a black night sky"></div>
+          <p class="post-text"><strong>tooosaaar</strong> Eight centuries of uptime.</p>
+          <p class="when">November 2026</p>
+        </li>
+        <li class="post">
+          <p class="post-top"><img src="travel/profile.webp" width="160" height="160" loading="lazy" alt=""><span><strong>tooosaaar</strong>Library Chowk, Mussoorie</span></p>
+          <div class="media"><img src="travel/library-chowk.webp" width="880" height="1100" loading="lazy" decoding="async" alt="Tusshar leaning on an iron railing with hills and clouds behind"></div>
+          <p class="post-text"><strong>tooosaaar</strong> Best kind of cloud computing.</p>
+          <p class="when">December 2026</p>
+        </li>
+        <li class="post">
+          <p class="post-top"><img src="travel/profile.webp" width="160" height="160" loading="lazy" alt=""><span><strong>tooosaaar</strong>Cabo de Rama Beach, Goa</span></p>
+          <div class="media"><video src="travel/cabo-de-rama.mp4" poster="travel/cabo-de-rama.webp" width="720" height="900" muted loop playsinline preload="none" aria-label="The sun setting over the sea, with a gold reflection on the waves"></video><button type="button">Play</button></div>
+          <p class="post-text"><strong>tooosaaar</strong> End of day, no commits.</p>
+          <p class="when">September 2026</p>
+        </li>
+        <li class="post">
+          <p class="post-top"><img src="travel/profile.webp" width="160" height="160" loading="lazy" alt=""><span><strong>tooosaaar</strong>Pebble Beach, Goa</span></p>
+          <div class="media"><img src="travel/pebble-beach.webp" width="880" height="1100" loading="lazy" decoding="async" alt="Tusshar leaning on a palm tree above a rocky beach"></div>
+          <p class="post-text"><strong>tooosaaar</strong> Found some shade. Staying here.</p>
+          <p class="when">September 2026</p>
+        </li>
+      </ul>
+      <div class="wrap"><a class="button" href="https://www.instagram.com/tooosaaar/">See more on Instagram</a></div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>I’m looking for software, ML, systems and networking roles</h2>
+      <a class="mail" href="mailto:tussharrajkashyap@gmail.com">tussharrajkashyap<wbr>@gmail.com</a>
+      <p class="links">
+        <a href="https://www.linkedin.com/in/tusshar-raj-kashyap-b23284221/">LinkedIn</a>
+        <a href="https://github.com/Tusshar08">GitHub</a>
+        <a href="https://leetcode.com/u/tussharraj08/">LeetCode</a>
+        <a href="#top">Back to top</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="algorithms.js"></script>
+  <script src="roadguard-data.js"></script>
+  <script src="script.js"></script>
+  <script src="demos.js"></script>
+</body>
+</html>
