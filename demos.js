@@ -2,7 +2,7 @@
   "use strict";
 
   const { $, color, reduced, lerp, clamp, fit } = window.Site;
-  const { LruCache, ValueCache } = window.Algorithms;
+  const { LruCache, ValueCache, shortestPath } = window.Algorithms;
   const TAU = Math.PI * 2;
 
   /* ---------- Container cache: two policies, one stream of packets ---------- */
@@ -417,6 +417,190 @@
     no.addEventListener("click", () => { if (!dodge()) answer("No worries. Maybe another time."); });
     $("note-again").addEventListener("click", () => { reset(); front.focus({ preventScroll: true }); });
     reset();
+  })();
+
+  /* ---------- Attack and defense: measured results, shown as 100 pictures ---------- */
+  (function attack() {
+    // Each case turns the chosen settings into counts out of 100, rounded from the reported run.
+    const CASES = [
+      {
+        name: "Disguise a picture",
+        groups: [["Attack", ["None", "One step (FGSM)", "20 steps (PGD)"]], ["Model", ["Standard", "Trained against attacks"]]],
+        show([strength, model]) {
+          const right = [[88, 66], [4, 43], [0, 40]][strength][model];
+          return { counts: [right, 100 - right], keys: ["Read correctly", "Read wrongly"], what: "of 100 pictures are read correctly" };
+        },
+        note: "Measured on all 10,000 test pictures, with each pixel allowed to move by 8 out of 255. The hardened model holds up far better, and pays for it on untouched pictures.",
+      },
+      {
+        name: "Poison the labels",
+        groups: [["Training data", ["Honest", "30% of cats labeled dog", "Suspects removed"]]],
+        show([data]) {
+          const [cat, dog] = [[74, 11], [56, 28], [58, 26]][data];
+          return { counts: [cat, 100 - cat - dog, dog], keys: ["Called a cat", "Called something else", "Called a dog"], big: dog, what: "of 100 cats are called dogs" };
+        },
+        note: "The filter removed 4,414 training pictures it suspected, but only 16% of them had really been relabeled, so it barely helped.",
+      },
+      {
+        name: "Spot the training data",
+        groups: [["Defense", ["Off", "On"]]],
+        show([defense]) {
+          const right = [65, 52][defense];
+          return { counts: [right, 100 - right], keys: ["Guessed right", "Guessed wrong"], what: "of 100 guesses are right. A coin would get 50" };
+        },
+        note: "The attacker guesses whether a picture was used in training. The defense (dropout, augmentation, label smoothing, weight decay) cost almost no accuracy: 77.1% before, 76.7% after.",
+      },
+    ];
+    const chosen = CASES.map((c) => c.groups.map(() => 0));
+    let current = 0;
+
+    const dots = Array.from({ length: 100 }, () => $("attack-grid").appendChild(document.createElement("i")));
+
+    const chips = (parent, labels, pick) => labels.map((text, i) => {
+      const button = parent.appendChild(document.createElement("button"));
+      button.type = "button";
+      button.textContent = text;
+      button.addEventListener("click", () => { pick(i); update(); });
+      return button;
+    });
+
+    const kinds = chips($("attack-kinds"), CASES.map((c) => c.name), (i) => { current = i; });
+    const panels = CASES.map((c, n) => {
+      const panel = $("attack-groups").appendChild(document.createElement("div"));
+      const rows = c.groups.map(([title, labels], g) => {
+        const set = panel.appendChild(document.createElement("fieldset"));
+        set.appendChild(document.createElement("legend")).textContent = title;
+        const row = set.appendChild(document.createElement("div"));
+        row.className = "chips";
+        return chips(row, labels, (i) => { chosen[n][g] = i; });
+      });
+      return { panel, rows };
+    });
+
+    function update() {
+      const { show, note } = CASES[current];
+      const { counts, keys, big = counts[0], what } = show(chosen[current]);
+      kinds.forEach((b, i) => b.setAttribute("aria-pressed", i === current));
+      panels.forEach(({ panel, rows }, n) => {
+        panel.hidden = n !== current;
+        rows.forEach((row, g) => row.forEach((b, i) => b.setAttribute("aria-pressed", i === chosen[n][g])));
+      });
+      const kind = counts.length === 2 ? ["good", "bad"] : ["good", "other", "bad"];
+      const order = counts.flatMap((count, i) => Array(count).fill(kind[i]));
+      dots.forEach((dot, i) => { dot.className = order[i]; });
+      $("attack-count").textContent = big;
+      $("attack-what").textContent = what;
+      $("attack-key").replaceChildren(...keys.map((text, i) => {
+        const item = document.createElement("span");
+        item.appendChild(document.createElement("i")).className = `dot ${kind[i]}`;
+        item.append(text);
+        return item;
+      }));
+      $("attack-note").textContent = note;
+    }
+
+    update();
+  })();
+
+  /* ---------- SDN routing: the controller's path calculation on the ring ---------- */
+  (function sdn() {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = $("ring");
+    const SWITCHES = { s1: [100, 75], s2: [260, 75], s3: [260, 235], s4: [100, 235] };
+    const HOSTS = { h1: ["s1", 34, 24], h2: ["s2", 326, 24], h3: ["s3", 326, 286], h4: ["s4", 34, 286] };
+    const LINKS = [
+      { ends: ["s1", "s2"], mbps: 2, label: [180, 52, "middle"] },
+      { ends: ["s2", "s3"], mbps: 2, label: [272, 148, "start"] },
+      { ends: ["s3", "s4"], mbps: 1, label: [180, 254, "middle"] },
+      { ends: ["s4", "s1"], mbps: 1, label: [88, 148, "end"] },
+    ];
+    const STATES = ["free", "busy", "down"];
+    let aware = true;
+
+    const add = (parent, tag, attributes = {}, text = "") => {
+      const el = parent.appendChild(document.createElementNS(NS, tag));
+      for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+      el.textContent = text;
+      return el;
+    };
+    const line = (parent, [x1, y1], [x2, y2], kind) => add(parent, "line", { x1, y1, x2, y2, class: kind });
+
+    for (const [name, [at, x, y]] of Object.entries(HOSTS)) line(svg, [x, y], SWITCHES[at], "drop");
+
+    for (const link of LINKS) {
+      link.state = 0;
+      link.group = add(svg, "g", { role: "button", tabindex: "0" });
+      const [from, to] = link.ends.map((end) => SWITCHES[end]);
+      line(link.group, from, to, "hit");
+      line(link.group, from, to, "wire");
+      const [x, y, anchor] = link.label;
+      link.speed = add(link.group, "text", { x, y, "text-anchor": anchor }, "");
+      link.note = add(link.group, "text", { x, y: y + 16, "text-anchor": anchor, class: "cost" }, "");
+      const cycle = () => { link.state = (link.state + 1) % STATES.length; update(); };
+      link.group.addEventListener("click", cycle);
+      link.group.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        cycle();
+      });
+    }
+
+    const flow = add(svg, "path", { class: "flow" });
+    for (const [name, [x, y]] of Object.entries(SWITCHES)) {
+      add(svg, "rect", { x: x - 18, y: y - 14, width: 36, height: 28, rx: 6, class: "switch" });
+      add(svg, "text", { x, y: y + 5, "text-anchor": "middle", class: "name" }, name);
+    }
+    for (const [name, [, x, y]] of Object.entries(HOSTS)) {
+      add(svg, "circle", { cx: x, cy: y, r: 15, class: name === "h1" || name === "h3" ? "host ends" : "host" });
+      add(svg, "text", { x, y: y + 5, "text-anchor": "middle", class: "name" }, name);
+    }
+
+    const cost = (link) => 10 / link.mbps + (aware && link.state === 1 ? 50 : 0);
+
+    function update() {
+      const graph = {};
+      for (const link of LINKS) {
+        const [u, v] = link.ends, state = STATES[link.state];
+        link.group.setAttribute("class", `link ${state}`);
+        link.speed.textContent = state === "free" ? `${link.mbps} Mbps` : state;
+        link.note.textContent = state === "down" ? "" : `cost ${cost(link)}`;
+        link.group.setAttribute("aria-label", `Link ${u} to ${v}, ${link.mbps} Mbps, ${state}. Click to change.`);
+        if (state === "down") continue;
+        (graph[u] ||= {})[v] = cost(link);
+        (graph[v] ||= {})[u] = cost(link);
+      }
+
+      const route = shortestPath(graph, "s1", "s3");
+      const points = route && [HOSTS.h1.slice(1), ...route.path.map((s) => SWITCHES[s]), HOSTS.h3.slice(1)];
+      flow.setAttribute("d", points ? `M${points.join("L")}` : "");
+      $("sdn-route").textContent = route ? ["h1", ...route.path, "h3"].join(" → ") : "no path at all";
+
+      const other = route && (route.path[1] === "s2" ? "s4" : "s2");
+      const around = other && graph.s1?.[other] !== undefined && graph[other]?.s3 !== undefined;
+      $("sdn-other").textContent = !route ? "Both ways to h3 are cut."
+        : around ? `Cost ${route.cost}. The other way round would cost ${graph.s1[other] + graph[other].s3}.`
+        : `Cost ${route.cost}. The other way round is cut.`;
+
+      const measuredCase = LINKS.map((l) => l.state).join("") === "0100";
+      $("sdn-measured").textContent = !measuredCase ? ""
+        : aware ? "In my Mininet run of this case the new transfer got 1.03 Mbps and the busy stream lost nothing."
+        : "In my Mininet run of this case the new transfer got 0.74 Mbps and the busy stream lost 6% of its packets.";
+
+      modes.forEach(([button, value]) => button.setAttribute("aria-pressed", value === aware));
+    }
+
+    const modes = [["Watches traffic", true], ["Bandwidth only", false]].map(([text, value]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      button.addEventListener("click", () => { aware = value; update(); });
+      $("sdn-modes").append(button);
+      return [button, value];
+    });
+    $("sdn-reset").addEventListener("click", () => { LINKS.forEach((l) => { l.state = 0; }); update(); });
+
+    LINKS[1].state = 1; // start with the case that was measured
+    update();
   })();
 
   /* ---------- Travel posts: a strip you swipe, or step through with the arrows ---------- */

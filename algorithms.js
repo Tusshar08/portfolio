@@ -1,4 +1,4 @@
-// Browser ports of three of my projects. Plain functions, no dependencies.
+// Browser ports of four of my projects. Plain functions, no dependencies.
 (function (root) {
   "use strict";
 
@@ -163,7 +163,24 @@
     }
   }
 
-  const api = { ASCON_IV, asconTrace, avlInsert, LruCache, ValueCache };
+  // Dijkstra, ported from sdn-routing/controllers/routing.py
+  function shortestPath(graph, source, target) {
+    const frontier = [{ cost: 0, node: source, path: [source] }];
+    const visited = new Set();
+    while (frontier.length) {
+      frontier.sort((a, b) => a.cost - b.cost || a.node.localeCompare(b.node));
+      const { cost, node, path } = frontier.shift();
+      if (node === target) return { cost, path };
+      if (visited.has(node)) continue;
+      visited.add(node);
+      for (const [next, step] of Object.entries(graph[node] || {})) {
+        if (!visited.has(next)) frontier.push({ cost: cost + step, node: next, path: [...path, next] });
+      }
+    }
+    return null;
+  }
+
+  const api = { ASCON_IV, asconTrace, avlInsert, LruCache, ValueCache, shortestPath };
   if (typeof module !== "undefined") module.exports = api;
   else root.Algorithms = api;
 })(typeof self !== "undefined" ? self : this);

@@ -92,11 +92,13 @@
     </section>
 
     <section class="index wrap" id="projects" aria-labelledby="index-title">
-      <h2 id="index-title">Seven projects you can try</h2>
+      <h2 id="index-title">Nine projects you can try</h2>
       <p>Pick one and its demo opens below.</p>
       <ul id="picker">
         <li><a href="#road"><strong>RoadGuard AI</strong><span>Predict a road closure</span></a></li>
         <li><a href="#balance"><strong>Load balancer</strong><span>Kill a server</span></a></li>
+        <li><a href="#attack"><strong>ML attack and defense</strong><span>Fool a classifier</span></a></li>
+        <li><a href="#sdn"><strong>SDN routing</strong><span>Clog a link</span></a></li>
         <li><a href="#predict"><strong>Branch predictor</strong><span>Count the mistakes</span></a></li>
         <li><a href="#cache"><strong>Container cache</strong><span>Flood it with traffic</span></a></li>
         <li><a href="#tree"><strong>Version control</strong><span>Add files to a tree</span></a></li>
@@ -303,6 +305,60 @@
       </div>
     </section>
 
+    <section class="attack" id="attack" aria-labelledby="attack-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2 id="attack-title">ML attack and defense</h2>
+            <p class="lead">Three ways to attack an image classifier, and how much each defense wins back.</p>
+          </div>
+          <div>
+            <p>I trained a small CNN in PyTorch to sort tiny pictures into ten kinds (CIFAR-10), attacked it three ways, and measured a defense for each.</p>
+            <p class="actions"><a class="button quiet" href="https://github.com/Tusshar08/ml-attack-defense">View the code</a></p>
+          </div>
+        </div>
+        <p class="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.8L10 19z"/></svg>Pick an attack, then switch the defense on.</p>
+        <div class="attack-demo">
+          <div class="attack-panel">
+            <fieldset><legend>Which attack?</legend><div class="chips" id="attack-kinds"></div></fieldset>
+            <div id="attack-groups"></div>
+            <p class="tally" role="status"><strong id="attack-count"></strong> <span id="attack-what"></span></p>
+            <p class="key" id="attack-key"></p>
+          </div>
+          <div class="hundred" id="attack-grid" aria-hidden="true"></div>
+        </div>
+        <p class="note" id="attack-note"></p>
+      </div>
+    </section>
+
+    <section class="sdn" id="sdn" aria-labelledby="sdn-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2 id="sdn-title">SDN routing</h2>
+            <p class="lead">One program sees the whole network and picks the path for each new connection.</p>
+          </div>
+          <div>
+            <p>OpenFlow controllers written in Python with Ryu and measured on an emulated network in Mininet. They pick paths by link bandwidth, and one also steers new connections away from busy links.</p>
+            <p class="actions"><a class="button" href="https://github.com/Tusshar08/sdn-routing">View the code</a></p>
+          </div>
+        </div>
+        <p class="try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.8L10 19z"/></svg>Click a link to fill it with other traffic, and again to cut it.</p>
+        <div class="sdn-demo">
+          <div class="sdn-panel">
+            <fieldset><legend>The controller</legend><div class="chips" id="sdn-modes"></div></fieldset>
+            <p>A new connection from h1 to h3 takes</p>
+            <p class="route" id="sdn-route" role="status"></p>
+            <p id="sdn-other"></p>
+            <p id="sdn-measured"></p>
+            <p class="actions"><button class="button quiet" id="sdn-reset" type="button">Reset the links</button></p>
+          </div>
+          <svg id="ring" viewBox="0 0 360 310" role="group" aria-label="Four switches in a ring, each with one host. h1 is on s1 and h3 is on the opposite switch, s3."></svg>
+        </div>
+        <p class="note">The same calculation as the controller: a link costs 10 divided by its speed in Mbps, plus 50 while it is over 70% full. Connections that already have a path keep it unless a link goes down.</p>
+      </div>
+    </section>
+
     <nav class="pager wrap" id="pager" aria-label="Projects" hidden>
       <a class="button quiet" id="pager-back"></a>
       <a class="button quiet" href="#projects">All projects</a>
@@ -313,16 +369,6 @@
     <section class="more wrap" id="more" aria-labelledby="more-title">
       <h2 id="more-title">More on GitHub</h2>
       <ul>
-        <li>
-          <h3><a href="https://github.com/Tusshar08/ml-attack-defense">ML attack and defense</a></h3>
-          <p>Fools an image classifier, poisons its labels and probes what it reveals about its training data, then measures a defense for each.</p>
-          <p class="stack">Python, PyTorch</p>
-        </li>
-        <li>
-          <h3><a href="https://github.com/Tusshar08/sdn-routing">SDN routing controllers</a></h3>
-          <p>OpenFlow controllers that choose paths by link bandwidth and steer new flows around busy links.</p>
-          <p class="stack">Python, Ryu, Mininet</p>
-        </li>
         <li>
           <h3><a href="https://github.com/Tusshar08/Ascon-AEAD-Diffie-Hellman">Ascon-AEAD128 cipher</a></h3>
           <p>The cipher running at the <a href="#top">top of this page</a>, written from scratch, with Diffie-Hellman key exchange.</p>
