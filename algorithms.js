@@ -163,7 +163,7 @@
     }
   }
 
-  // Dijkstra, ported from sdn-routing/controllers/routing.py
+  // Dijkstra, ported from SDN-Routing/controllers/routing.py
   function shortestPath(graph, source, target) {
     const frontier = [{ cost: 0, node: source, path: [source] }];
     const visited = new Set();
